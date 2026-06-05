@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Lala ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+padding:20px;
+}
+
+.container{
+max-width:800px;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.candle{
+font-size:120px;
+animation:flicker 1s infinite;
+}
+
+@keyframes flicker{
+50%{transform:scale(1.08);}
+}
+
+.message{
+display:none;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+line-height:1.8;
+color:#444;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.extra{
+display:none;
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+color:#ff4d6d;
+}
+
+.heart{
+position:absolute;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<div class="card">
+
+<div id="candleArea">
+<div class="candle">🕯️</div>
+<h2>Selamat Ulang Tahun Lala ❤️</h2>
+<p>Tunggu sebentar ya sayang...</p>
+</div>
+
+<div id="message" class="message">
+
+<h1>🎂 Selamat Ulang Tahun, Lala ❤️</h1>
+
+<p>
+Terima kasih sudah hadir dan menjadi bagian terindah dalam hidupku.
+Di hari spesialmu ini, aku berdoa semoga semua hal baik selalu
+menyertaimu, diberikan kesehatan, kebahagiaan, kemudahan dalam setiap
+langkah, dan segala impian yang kamu perjuangkan dapat terwujud satu
+per satu.
+</p>
+
+<br>
+
+<p>
+Semoga senyummu selalu menjadi alasan bahagiaku setiap hari.
+Terima kasih sudah menjadi seseorang yang selalu aku sayangi,
+aku banggakan, dan aku perjuangkan.
+</p>
+
+<button onclick="showLove()">
+Klik di sini ❤️
+</button>
+
+<div class="extra" id="loveText">
+Aku sayang Lala hari ini, besok, dan seterusnya. ❤️🥰
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- GANTI lagu.mp3 dengan file lagu yang kamu upload -->
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Hati berterbangan
+setInterval(()=>{
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='❤️';
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(20+Math.random()*25)+'px';
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},250);
+
+// Setelah 5 detik
+setTimeout(()=>{
+document.getElementById('candleArea').style.display='none';
+document.getElementById('message').style.display='block';
+
+const music=document.getElementById('music');
+music.play().catch(()=>{});
+
+},5000);
+
+function showLove(){
+document.getElementById('loveText').style.display='block';
+}
+</script>
+
+</body>
+</html>
